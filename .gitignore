@@ -1,0 +1,12 @@
+# VS Code
+.vscode/
+**/.vscode/
+
+# ROS2
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
