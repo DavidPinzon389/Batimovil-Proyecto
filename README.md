@@ -4,7 +4,7 @@
 
 <h1 align="center">🚗 Carro Autónomo con ROS2 y ESP32</h1>
 
-![ROS2](https://img.shields.io/badge/ROS2-Humble-blue)
+![ROS2](https://img.shields.io/badge/ROS2-Jazzy-yellow)
 ![Linux](https://img.shields.io/badge/Linux-Ubuntu-orange)
 ![ESP32](https://img.shields.io/badge/Microcontroller-ESP32-red)
 ![Status](https://img.shields.io/badge/Status-Finished-success)
@@ -56,7 +56,8 @@ El sistema está compuesto por los siguientes nodos ROS2:
 
 **Descripción:**
 
-> Es el nodo que de acuerdo a la data que recolecta los datos y de acuerdo a ellos toma una decisión de a que dirección ir.
+> El nodo de decisión es el encargado de supervisar la seguridad del movimiento del carro a control remoto mediante la integración de la información proveniente de los motores y del sensor de distancia. Este nodo recibe las velocidades deseadas de los motores a través del tópico `/control_motores` y la distancia medida por el sensor ultrasónico mediante el tópico `/distancia`. Su función principal es evaluar continuamente si existe un obstáculo cercano frente al vehículo; si detecta un objeto a menos de 15 cm, bloquea automáticamente cualquier comando que implique avanzar, estableciendo en cero las velocidades positivas de ambos motores. Posteriormente, publica las velocidades corregidas en el tópico `/motores_final`, garantizando que el carro no colisione con obstáculos mientras mantiene la capacidad de detenerse o retroceder. Gracias a esta lógica, el nodo actúa como una capa de seguridad que toma decisiones en tiempo real antes de enviar las órdenes definitivas al sistema de tracción.
+
 
 ---
 
@@ -64,7 +65,7 @@ El sistema está compuesto por los siguientes nodos ROS2:
 
 **Descripción:**
 
-> Nodo diseñado exclusivamente para poner el audio que uno desea para darle estetica al carro.
+> Este nodo de ROS 2 (Jazzy) se encarga de gestionar la reproducción de audio en el vehículo a control remoto mediante la suscripción al tópico `/control_audio`. Cuando recibe un mensaje de tipo `String`, verifica si el contenido coincide con alguno de los comandos de audio definidos en el diccionario `SONIDOS`. Si encuentra una coincidencia, carga y reproduce el archivo de sonido correspondiente utilizando la librería Pygame. De esta manera, el sistema permite activar efectos de sonido o mensajes de voz de forma remota desde otros nodos del robot. Este nodo aporta una interfaz de retroalimentación auditiva que mejora la interacción y el monitoreo del estado del vehículo durante su operación.
 
 ---
 
@@ -72,7 +73,8 @@ El sistema está compuesto por los siguientes nodos ROS2:
 
 **Descripción:**
 
-> Nodo diseñado para configurar el mando (Botones y joystick para el manejo a control remoto del carrito).
+> El nodo **Joy** constituye la interfaz principal entre el control inalámbrico y el sistema de navegación del carro a control remoto. Su función es recibir los datos del joystick mediante el tópico `/joy`, proporcionado por el paquete estándar de ROS 2 para dispositivos de control. A partir de las posiciones de los ejes del control, el nodo calcula las velocidades de los motores izquierdo y derecho utilizando un esquema de conducción diferencial, permitiendo que el vehículo avance, retroceda y gire de manera suave y precisa. Además, incorpora una zona muerta en los joysticks para evitar movimientos involuntarios causados por pequeñas variaciones en la señal. El nodo también monitorea el estado de un botón específico del control, el cual, al ser presionado, genera un comando de audio que es enviado al tópico `/control_audio`. Finalmente, publica continuamente las velocidades calculadas en el tópico `/control_motores`, actuando como el generador principal de comandos de movimiento y entretenimiento del vehículo dentro de la arquitectura ROS 2 Jazzy.
+
 
 ---
 
@@ -80,7 +82,8 @@ El sistema está compuesto por los siguientes nodos ROS2:
 
 **Descripción:**
 
-> El nodo que permite la conexión de la ESP32 para que todo se pueda ejecutar y conectar correctamente.
+> El nodo **WiFi** actúa como puente de comunicación entre el ecosistema ROS 2 Jazzy que se ejecuta en el computador y el microcontrolador ESP32 instalado en el vehículo. Su función principal es recibir las velocidades finales de los motores desde el tópico `/motores_final` y transmitirlas al ESP32 mediante comunicación inalámbrica utilizando el protocolo UDP. Paralelamente, el nodo mantiene un canal de recepción para obtener las mediciones de distancia enviadas por el sensor ultrasónico conectado al ESP32. Una vez recibidos estos datos, los procesa y los publica en el tópico `/distancia`, permitiendo que otros nodos, como el nodo de decisión, puedan utilizarlos para evitar colisiones. Gracias a esta arquitectura bidireccional, el nodo WiFi garantiza el intercambio continuo de información entre el sistema de control de alto nivel y la electrónica embarcada del vehículo, posibilitando una operación remota eficiente y segura.
+
 ---
 
 # 🎥 Video de Demostración
