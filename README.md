@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/carro.gif" width="700">
+  <img src="docs/Carrito.jpeg" width="700">
 </p>
 
 <h1 align="center">🚗 Carro Autónomo con ROS2 y ESP32</h1>
@@ -85,12 +85,18 @@ El sistema está compuesto por los siguientes nodos ROS2:
 > El nodo **WiFi** actúa como puente de comunicación entre el ecosistema ROS 2 Jazzy que se ejecuta en el computador y el microcontrolador ESP32 instalado en el vehículo. Su función principal es recibir las velocidades finales de los motores desde el tópico `/motores_final` y transmitirlas al ESP32 mediante comunicación inalámbrica utilizando el protocolo UDP. Paralelamente, el nodo mantiene un canal de recepción para obtener las mediciones de distancia enviadas por el sensor ultrasónico conectado al ESP32. Una vez recibidos estos datos, los procesa y los publica en el tópico `/distancia`, permitiendo que otros nodos, como el nodo de decisión, puedan utilizarlos para evitar colisiones. Gracias a esta arquitectura bidireccional, el nodo WiFi garantiza el intercambio continuo de información entre el sistema de control de alto nivel y la electrónica embarcada del vehículo, posibilitando una operación remota eficiente y segura.
 
 ---
+## Nodos del sistema
 
-# 🎥 Video de Demostración
+| Nodo | Función | Publica | Se suscribe |
+|--------|----------|----------|-------------|
+| Inicio | Inicialización del sistema y lanzamiento de procesos. | `/start` | - |
+| Decisión | Procesa la información recibida y determina las acciones del vehículo. | `/cmd_vel` | `/distance`, `/play`, `/wifi_data` |
+| Audio | Gestiona la reproducción de mensajes o sonidos. | `/audio_status` | `/audio_command` |
+| Play | Gestiona la activación y desactivación del vehículo. | `/play_status` | `/start` |
+| WiFi | Comunicación entre el ESP32 y ROS2 mediante red inalámbrica. | `/wifi_data` | `/cmd_vel` |
 
-Puede visualizar el funcionamiento completo del vehículo en el siguiente enlace:
+## Funcionamiento
 
-🔗 **Video en YouTube:**
-
+🎥 Video completo:
 > https://youtube.com/shorts/qB_Nc7-UlUo?feature=share
 
